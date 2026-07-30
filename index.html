@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKSH — A Safe Space For Every Mind</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html,body{
+  width:100%;
+  min-height:100%;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#09080d;
+  color:#fff;
+}
+
+body{
+  overflow:hidden;
+}
+
+button{
+  font:inherit;
+}
+
+#experience{
+  position:relative;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+  background:#09080d;
+}
+
+/* ---------- ATMOSPHERE ---------- */
+
+.sky{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 50% 20%,rgba(110,92,145,.18),transparent 35%),
+    linear-gradient(#08070c,#171321 60%,#0b0a0e);
+  transition:1.5s ease;
+}
+
+.cloud{
+  position:absolute;
+  width:240px;
+  height:90px;
+  border-radius:100px;
+  background:rgba(255,255,255,.055);
+  filter:blur(18px);
+  opacity:0;
+  animation:cloudMove 12s infinite alternate ease-in-out;
+}
+
+.cloud.one{
+  top:18%;
+  left:-30px;
+  animation-delay:1s;
+}
+
+.cloud.two{
+  top:30%;
+  right:-50px;
+  width:280px;
+  animation-delay:3s;
+}
+
+@keyframes cloudMove{
+  from{transform:translateX(-15px)}
+  to{transform:translateX(30px)}
+}
+
+/* ---------- RAIN ---------- */
+
+.rain{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  transition:1.5s ease;
+}
+
+.drop{
+  position:absolute;
+  width:1px;
+  height:35px;
+  background:linear-gradient(transparent,rgba(190,205,255,.35));
+  animation:rain 1.2s linear infinite;
+}
+
+@keyframes rain{
+  from{transform:translateY(-80px)}
+  to{transform:translateY(110vh)}
+}
+
+/* ---------- INTRO ---------- */
+
+.intro{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:28px;
+  transition:1.4s ease;
+}
+
+.intro.hidden{
+  opacity:0;
+  transform:scale(1.04);
+  pointer-events:none;
+}
+
+.intro-line{
+  opacity:0;
+  transform:translateY(18px);
+  animation:appear 1.8s ease forwards;
+}
+
+.intro-line.small{
+  font-size:12px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.5);
+  animation-delay:2.2s;
+}
+
+.intro-line.main{
+  margin-top:18px;
+  max-width:720px;
+  font-family:Georgia,serif;
+  font-size:clamp(30px,7vw,68px);
+  line-height:1.08;
+  font-weight:400;
+  animation-delay:3.4s;
+}
+
+.intro-line.sub{
+  margin-top:22px;
+  max-width:500px;
+  font-size:15px;
+  line-height:1.7;
+  color:rgba(255,255,255,.6);
+  animation-delay:4.8s;
+}
+
+@keyframes appear{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.enter{
+  margin-top:38px;
+  padding:13px 24px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:100px;
+  background:rgba(255,255,255,.06);
+  color:#fff;
+  cursor:pointer;
+  opacity:0;
+  animation:appear 1s ease forwards;
+  animation-delay:6.2s;
+  backdrop-filter:blur(12px);
+}
+
+.enter:hover{
+  background:rgba(255,255,255,.12);
+}
+
+/* ---------- LOGO REVEAL ---------- */
+
+.logoReveal{
+  position:absolute;
+  inset:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  background:#0b0910;
+  opacity:0;
+  pointer-events:none;
+  transition:1.5s ease;
+}
+
+.logoReveal.active{
+  opacity:1;
+}
+
+.words{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+  font-size:12px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.55);
+}
+
+.words span{
+  opacity:0;
+  transform:translateY(15px);
+}
+
+.logoReveal.active .words span:nth-child(1){animation:word 1s .2s forwards}
+.logoReveal.active .words span:nth-child(2){animation:word 1s .8s forwards}
+.logoReveal.active .words span:nth-child(3){animation:word 1s 1.4s forwards}
+.logoReveal.active .words span:nth-child(4){animation:word 1s 2s forwards}
+
+@keyframes word{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.aksh{
+  margin-top:28px;
+  font-family:Georgia,serif;
+  font-size:70px;
+  letter-spacing:12px;
+  opacity:0;
+  transform:scale(.9);
+}
+
+.logoReveal.active .aksh{
+  animation:logo 1.6s 2.8s forwards;
+}
+
+@keyframes logo{
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+.tagline{
+  margin-top:15px;
+  color:rgba(255,255,255,.55);
+  font-size:13px;
+  letter-spacing:1px;
+  opacity:0;
+}
+
+.logoReveal.active .tagline{
+  animation:word 1s 4s forwards;
+}
+
+/* ---------- FEELING SCREEN ---------- */
+
+.feeling{
+  position:absolute;
+  inset:0;
+  z-index:8;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:1.3s ease;
+  background:
+    radial-gradient(circle at 50% 35%,rgba(120,90,160,.12),transparent 40%),
+    #100e15;
+}
+
+.feeling.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.feeling h1{
+  font-family:Georgia,serif;
+  font-weight:400;
+  font-size:clamp(34px,8vw,62px);
+  margin-bottom:12px;
+}
+
+.feeling p{
+  color:rgba(255,255,255,.55);
+  font-size:14px;
+  margin-bottom:35px;
+}
+
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  width:min(620px,100%);
+}
+
+.option{
+  min-height:105px;
+  padding:20px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.045);
+  color:#fff;
+  text-align:left;
+  cursor:pointer;
+  transition:.4s ease;
+}
+
+.option:hover{
+  transform:translateY(-3px);
+  background:rgba(255,255,255,.09);
+}
+
+.option strong{
+  display:block;
+  font-size:15px;
+  font-weight:500;
+  margin-bottom:8px;
+}
+
+.option span{
+  font-size:12px;
+  color:rgba(255,255,255,.45);
+}
+
+/* ---------- RESPONSE ---------- */
+
+.response{
+  position:absolute;
+  inset:0;
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:30px;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:1s ease;
+}
+
+.response.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.response h2{
+  max-width:650px;
+  font-family:Georgia,serif;
+  font-size:clamp(30px,7vw,58px);
+  line-height:1.15;
+  font-weight:400;
+}
+
+.response p{
+  max-width:480px;
+  margin-top:18px;
+  color:rgba(255,255,255,.65);
+  line-height:1.7;
+}
+
+.breath{
+  width:105px;
+  height:105px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.45);
+  margin:30px 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  color:rgba(255,255,255,.6);
+  animation:breathe 5s ease-in-out infinite;
+}
+
+@keyframes breathe{
+  0%,100%{transform:scale(.85);opacity:.65}
+  50%{transform:scale(1.12);opacity:1}
+}
+
+.continue{
+  margin-top:30px;
+  padding:14px 26px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.07);
+  color:#fff;
+  border-radius:100px;
+  cursor:pointer;
+}
+
+/* ---------- HOME ---------- */
+
+.home{
+  position:absolute;
+  inset:0;
+  z-index:30;
+  overflow-y:auto;
+  background:#f4f0e9;
+  color:#17131c;
+  opacity:0;
+  pointer-events:none;
+  transition:1.2s ease;
+}
+
+.home.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.nav{
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 7%;
+  background:rgba(244,240,233,.82);
+  backdrop-filter:blur(15px);
+}
+
+.nav-logo{
+  font-family:Georgia,serif;
+  font-size:22px;
+  letter-spacing:5px;
+}
+
+.nav button{
+  border:0;
+  background:transparent;
+  color:#17131c;
+  cursor:pointer;
+}
+
+.hero{
+  min-height:88vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:70px 7%;
+  background:
+    radial-gradient(circle at 50% 30%,rgba(116,88,145,.13),transparent 38%),
+    #f4f0e9;
+}
+
+.hero-inner{
+  max-width:850px;
+}
+
+.eyebrow{
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-size:11px;
+  color:#796984;
+  margin-bottom:22px;
+}
+
+.hero h1{
+  font-family:Georgia,serif;
+  font-weight:400;
+  font-size:clamp(44px,9vw,88px);
+  line-height:1.02;
+}
+
+.hero p{
+  max-width:650px;
+  margin:28px auto;
+  font-size:17px;
+  line-height:1.8;
+  color:#625b65;
+}
+
+.cta{
+  display:inline-block;
+  margin:8px;
+  padding:15px 24px;
+  border-radius:100px;
+  text-decoration:none;
+  background:#4e3b5c;
+  color:#fff;
+  border:1px solid #4e3b5c;
+}
+
+.cta.secondary{
+  background:transparent;
+  color:#4e3b5c;
+}
+
+.section{
+  padding:100px 8%;
+}
+
+.section.light{
+  background:#fff;
+}
+
+.section h2{
+  font-family:Georgia,serif;
+  font-size:clamp(35px,6vw,60px);
+  font-weight:400;
+  max-width:750px;
+}
+
+.section-intro{
+  margin-top:18px;
+  max-width:600px;
+  line-height:1.8;
+  color:#68616b;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:50px;
+}
+
+.card{
+  padding:30px;
+  border-radius:24px;
+  background:#f4f0e9;
+}
+
+.card h3{
+  font-family:Georgia,serif;
+  font-size:25px;
+  font-weight:400;
+  margin-bottom:12px;
+}
+
+.card p{
+  color:#6b646d;
+  line-height:1.7;
+  font-size:14px;
+}
+
+.mind{
+  background:#221b29;
+  color:#fff;
+}
+
+.mind .section-intro{
+  color:rgba(255,255,255,.62);
+}
+
+.meghana{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+
+.photo{
+  min-height:480px;
+  border-radius:30px;
+  background:
+    linear-gradient(135deg,rgba(80,60,90,.3),rgba(30,25,35,.1)),
+    #d8d0c7;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#655d64;
+  text-align:center;
+  padding:30px;
+}
+
+.photo span{
+  max-width:220px;
+  line-height:1.6;
+}
+
+.meghana-text p{
+  margin-top:22px;
+  line-height:1.8;
+  color:#69626c;
+}
+
+footer{
+  padding:70px 8%;
+  background:#151118;
+  color:#fff;
+  text-align:center;
+}
+
+footer h2{
+  font-family:Georgia,serif;
+  font-size:35px;
+  font-weight:400;
+}
+
+footer p{
+  max-width:500px;
+  margin:18px auto;
+  color:rgba(255,255,255,.55);
+  line-height:1.7;
+}
+
+@media(max-width:700px){
+  .options{
+    grid-template-columns:1fr;
+  }
+
+  .cards{
+    grid-template-columns:1fr;
+  }
+
+  .meghana{
+    grid-template-columns:1fr;
+  }
+
+  .photo{
+    min-height:350px;
+  }
+
+  .section{
+    padding:75px 7%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="experience">
+
+  <div class="sky">
+    <div class="cloud one"></div>
+    <div class="cloud two"></div>
+  </div>
+
+  <div class="rain" id="rain"></div>
+
+  <!-- INTRO -->
+  <section class="intro" id="intro">
+
+    <div class="intro-line small">
+      A quiet place to begin
+    </div>
+
+    <div class="intro-line main">
+      You don't have to carry everything alone.
+    </div>
+
+    <div class="intro-line sub">
+      Before we ask you anything,<br>
+      we want to listen.
+    </div>
+
+    <button class="enter" onclick="showLogo()">
+      Take a breath →
+    </button>
+
+  </section>
+
+  <!-- LOGO -->
+  <section class="logoReveal" id="logoReveal">
+
+    <div class="words">
+      <span>Awareness</span>
+      <span>Knowledge</span>
+      <span>Support</span>
+      <span>Hope</span>
+    </div>
+
+    <div class="aksh">AKSH</div>
+
+    <div class="tagline">
+      A Safe Space For Every Mind
+    </div>
+
+  </section>
+
+  <!-- FEELING -->
+  <section class="feeling" id="feeling">
+
+    <h1>How are you feeling today?</h1>
+
+    <p>
+      There is no right answer. Choose whatever feels closest.
+    </p>
+
+    <div class="options">
+
+      <button class="option" onclick="choose('anxious')">
+        <strong>😔 I'm feeling anxious</strong>
+        <span>Maybe I just need a moment to breathe.</span>
+      </button>
+
+      <button class="option" onclick="choose('overwhelmed')">
+        <strong>😞 I'm overwhelmed</strong>
+        <span>Everything feels like too much right now.</span>
+      </button>
+
+      <button class="option" onclick="choose('talk')">
+        <strong>❤️ I need someone to talk to</strong>
+        <span>I don't know where to begin.</span>
+      </button>
+
+      <button class="option" onclick="choose('explore')">
+        <strong>✨ I'm just exploring</strong>
+        <span>I want to discover what AKSH is.</span>
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- RESPONSE -->
+  <section class="response" id="response">
+
+    <h2 id="responseTitle"></h2>
+
+    <div id="breath" class="breath" style="display:none;">
+      Breathe
+    </div>
+
+    <p id="responseText"></p>
+
+    <button class="continue" onclick="openHome()">
+      Continue to AKSH →
+    </button>
+
+  </section>
+
+  <!-- HOME -->
+  <main class="home" id="home">
+
+    <nav class="nav">
+      <div class="nav-logo">AKSH</div>
+      <button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        Home
+      </button>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-inner">
+
+        <div class="eyebrow">
+          AKSH Mental Wellness
+        </div>
+
+        <h1>
+          You don't have to carry everything alone.
+        </h1>
+
+        <p>
+          At AKSH, we believe healing begins when someone feels truly seen,
+          heard, and understood.
+        </p>
+
+        <a href="#contact" class="cta">
+          Talk to AKSH
+        </a>
+
+        <a href="#meghana" class="cta secondary">
+          Meet Meghana
+        </a>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">The AKSH way</div>
+
+      <h2>
+        Before advice, there is listening.
+      </h2>
+
+      <p class="section-intro">
+        Every journey is different. AKSH is built around a simple belief:
+        people deserve to feel heard, understood, supported, and hopeful.
+      </p>
+
+      <div class="cards">
+
+        <div class="card">
+          <h3>Listen</h3>
+          <p>
+            A space where you can begin exactly where you are,
+            without needing the perfect words.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Understand</h3>
+          <p>
+            Professional psychological support grounded in empathy,
+            respect and understanding.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Support</h3>
+          <p>
+            One conversation, one small step, and one moment at a time.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section mind">
+      <div class="eyebrow">For every mind</div>
+
+      <h2>
+        A little support can look different for everyone.
+      </h2>
+
+      <p class="section-intro">
+        From individual counselling and emotional wellness to child,
+        adolescent and relationship support, AKSH creates space for
+        different journeys.
+      </p>
+
+      <div class="cards">
+
+        <div class="card">
+          <h3>For You</h3>
+          <p>
+            Individual counselling, stress and anxiety support,
+            emotional wellness and personal growth.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>For Young Minds</h3>
+          <p>
+            Child psychology, adolescent support and academic or
+            career guidance.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>For Relationships</h3>
+          <p>
+            Couples counselling, communication support and
+            relationship guidance.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="meghana">
+
+      <div class="meghana">
+
+        <div class="photo">
+          <span>
+            Meghana's professional photograph will appear here.
+          </span>
+        </div>
+
+        <div class="meghana-text">
+
+          <div class="eyebrow">
+            Meet the heart behind AKSH
+          </div>
+
+          <h2>
+            Meghana K
+          </h2>
+
+          <p>
+            Founder, CEO & Chief Psychologist
+          </p>
+
+          <p>
+            AKSH was created with one simple belief:
+            every person deserves a space where they can speak
+            without fear, heal without judgment, and grow with support.
+          </p>
+
+          <p>
+            Meghana brings experience across psychology education,
+            school counselling and clinical psychology training,
+            with a particular focus on children, adolescents and
+            emotional wellbeing.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="section light">
+
+      <div class="eyebrow">
+        When you're ready
+      </div>
+
+      <h2>
+        You don't have to know where to begin.
+      </h2>
+
+      <p class="section-intro">
+        Taking the first step isn't always easy.
+        That's why we're here to walk it with you,
+        one conversation at a time.
+      </p>
+
+      <a href="#contact" class="cta">
+        Talk to AKSH
+      </a>
+
+    </section>
+
+    <footer id="contact">
+
+      <h2>
+        Whenever you're ready, we're here.
+      </h2>
+
+      <p>
+        Thank you for spending a few moments with us today.
+        We hope you leave feeling a little lighter than when you arrived.
+      </p>
+
+      <a href="mailto:kmeghana096@gmail.com" class="cta">
+        Talk to AKSH
+      </a>
+
+      <p style="margin-top:35px;font-size:11px;">
+        AKSH Mental Wellness · A Safe Space For Every Mind
+      </p>
+
+    </footer>
+
+  </main>
+
+</div>
+
+<script>
+
+const rain = document.getElementById("rain");
+
+for(let i=0;i<55;i++){
+  const d=document.createElement("div");
+  d.className="drop";
+  d.style.left=Math.random()*100+"%";
+  d.style.animationDelay=(Math.random()*1.5)+"s";
+  d.style.opacity=(0.15+Math.random()*0.35);
+  rain.appendChild(d);
+}
+
+function showLogo(){
+
+  document.getElementById("intro").classList.add("hidden");
+
+  setTimeout(()=>{
+    document.getElementById("logoReveal").classList.add("active");
+  },900);
+
+  setTimeout(()=>{
+    document.getElementById("logoReveal").classList.remove("active");
+    document.getElementById("feeling").classList.add("active");
+  },6500);
+}
+
+function choose(type){
+
+  const feeling=document.getElementById("feeling");
+  const response=document.getElementById("response");
+  const title=document.getElementById("responseTitle");
+  const text=document.getElementById("responseText");
+  const breath=document.getElementById("breath");
+
+  feeling.classList.remove("active");
+
+  breath.style.display="none";
+
+  if(type==="anxious"){
+    document.getElementById("rain").style.opacity="1";
+    title.innerText="Take one slow breath.";
+    text.innerText="You're safe here. You don't need to solve everything right now. Let's begin together.";
+    breath.style.display="flex";
+  }
+
+  if(type==="overwhelmed"){
+    title.innerText="You don't have to solve everything today.";
+    text.innerText="One small step is enough. You can take that step here.";
+  }
+
+  if(type==="talk"){
+    title.innerText="You don't need the perfect words.";
+    text.innerText="Just start where you are. Someone is here to listen.";
+  }
+
+  if(type==="explore"){
+    title.innerText="Welcome. Take your time.";
+    text.innerText="There is no pressure to decide anything today. Explore AKSH at your own pace.";
+  }
+
+  setTimeout(()=>{
+    response.classList.add("active");
+  },500);
+}
+
+function openHome(){
+
+  document.getElementById("response").classList.remove("active");
+
+  setTimeout(()=>{
+    document.getElementById("home").classList.add("active");
+    document.body.style.overflow="auto";
+  },700);
+
+}
+
+</script>
+
+</body>
+</html>
